@@ -1,0 +1,473 @@
+/* ══════════════════════════════════════════════════════════════
+   THEME LAYER · "อ่านง่าย" (สร้างอัตโนมัติ — โหลดท้ายสุด)
+   ขยายตัวอักษรขนาดเล็กทั้งระบบ: 11px→13 · 12px→14 · 13px→15 · 14px→15.5
+   ไม่กระทบไฟล์ PDF ที่ export (หน้าต่างพิมพ์มีสไตล์ของตัวเอง)
+   ถ้าอยากกลับเป็นขนาดเดิม: ลบบรรทัด theme-readable.css ใน index.html
+   ══════════════════════════════════════════════════════════════ */
+body{font-size:15.5px;line-height:1.7}
+body{font-size:15.5px}
+.sidebar-logo .org{font-size:12.5px}
+.sidebar-logo .title{font-size:15px}
+.sidebar-logo .badge-year{font-size:13px}
+.nav-section{font-size:12px}
+.nav-item{font-size:15px}
+.sidebar-footer{font-size:13px}
+.topbar-sub{font-size:14px}
+.quarter-select{font-size:14px}
+.card-title{font-size:15px}
+.metric-label{font-size:13px}
+.metric-sub{font-size:13px}
+.pipeline-label{font-size:14px}
+.strategy-card-name{font-size:15px}
+.strategy-card-sub{font-size:13px}
+.strategy-stats{font-size:13px}
+.strategy-budget-txt{font-size:13px}
+.badge{font-size:13px}
+.btn{font-size:15px}
+.btn-sm{font-size:14px}
+.mini-table{font-size:14px}
+.mini-table input, .mini-table select{font-size:14px}
+.mini-table .mini-remain{font-size:14px}
+.mini-table-empty{font-size:14px}
+.search-input{font-size:15px}
+.select-filter{font-size:14px}
+table{font-size:15px}
+th{font-size:13px}
+.td-name{font-size:15px}
+.rq-chip{font-size:13.5px}
+.rq-chip-label{font-size:13px}
+.pagination-info{font-size:14px}
+.page-btn{font-size:14px}
+.form-label{font-size:13px}
+.form-input, .form-select, .form-textarea{font-size:15px}
+.form-section{font-size:13px}
+.com-trigger{font-size:15px}
+.com-trigger-arrow{font-size:12px}
+.com-tag{font-size:13px}
+.com-placeholder{font-size:15px}
+.com-option{font-size:15px}
+.com-option-desc{font-size:13px}
+.kpi-tag{font-size:13px}
+.kpi-tag button{font-size:15.5px}
+.kpi-add-row input{font-size:14px}
+.detail-section-title{font-size:12.5px}
+.detail-item-label{font-size:13px}
+.detail-item-value{font-size:15px}
+.detail-text{font-size:15px}
+.problem-box{font-size:15px}
+.solution-box{font-size:15px}
+.kpi-item{font-size:15px}
+.gs-box-title{font-size:15px}
+.gs-box-desc{font-size:14px}
+.status-msg{font-size:14px}
+code{font-size:13px}
+.toast{font-size:14px}
+.empty-state p{font-size:15px}
+.img-upload-label{font-size:14px}
+.img-preview-item .img-remove{font-size:14px}
+.img-preview-item .img-caption{font-size:12px}
+.img-count-badge{font-size:13px}
+.lightbox-nav button{font-size:15px}
+.lightbox-counter{font-size:14px}
+.year-btn{font-size:14px}
+.mode-btn{font-size:15px}
+.yc-label{font-size:12px}
+.yc-badge{font-size:12px}
+.plan-badge{font-size:12px}
+.form-section-header{font-size:14px}
+.form-hint{font-size:13px}
+.form-char-count{font-size:12px}
+.plan-stat-label{font-size:13px}
+.plan-stat-sub{font-size:12px}
+.timeline-table th{font-size:13px}
+.timeline-table td{font-size:14px}
+.q-bar{font-size:12px}
+.init-loading-sub{font-size:14.5px}
+.year-banner{font-size:14px}
+.gantt-table{font-size:14px}
+.gantt-table th{font-size:12px}
+.gantt-bar{font-size:12px}
+.gantt-legend{font-size:14px}
+.gantt-project-name{font-size:14px}
+.gantt-expand-btn{font-size:12px}
+.gantt-activity-name{font-size:13px}
+.gantt-quarter-header{font-size:12px}
+.gantt-year-label{font-size:12px}
+.gantt-empty{font-size:15px}
+.act-tag{font-size:12px}
+.auth-logo-sub{font-size:14px}
+.auth-tab{font-size:15.5px}
+.auth-label{font-size:14px}
+.auth-input{font-size:15.5px}
+.auth-error{font-size:15px}
+.auth-btn{font-size:15.5px}
+.auth-guest-btn{font-size:15px}
+.auth-divider{font-size:14px}
+.auth-forgot-link{font-size:14px}
+.auth-success{font-size:15px}
+.user-pill{font-size:15px}
+.user-avatar{font-size:14px}
+.user-menu-name{font-size:15.5px}
+.user-menu-email{font-size:14px}
+.user-menu-item{font-size:15px}
+.readonly-badge{font-size:14px}
+.risk-dash-table{font-size:14.5px}
+.risk-dash-table thead th{font-size:13.5px}
+.risk-dash-pill{font-size:13px}
+.risk-newproj-group-head{font-size:13.5px}
+.risk-newproj-row{font-size:14.5px}
+.risk-type-badge{font-size:14.5px}
+.risk-type-badge select{font-size:15px}
+.risk-chip{font-size:14.5px}
+.risk-chip-del{font-size:15px}
+.risk-preview-section-title{font-size:14px}
+.risk-preview-table{font-size:14.5px}
+.risk-preview-table th{font-size:14px}
+.risk-readonly-banner{font-size:14.5px}
+.risk-chip{font-size:14px}
+.risk-chip-del{font-size:15px}
+.risk-tab{font-size:14.5px}
+.risk-table{font-size:15px}
+.risk-table th{font-size:14px}
+.risk-input{font-size:15px}
+.risk-select{font-size:15px}
+.risk-textarea{font-size:15px}
+.risk-score-badge{font-size:13.5px}
+.risk-rating-btn{font-size:15px}
+.add-row-btn{font-size:14.5px}
+.del-row-btn{font-size:15.5px}
+.risk-matrix{font-size:14px}
+.risk-matrix .impact-label{font-size:13px}
+.rrg-header .sub{font-size:15px}
+.rrg-metric-label{font-size:13px}
+.rrg-matrix-title{font-size:15.5px}
+.rrg-cell{font-size:13px}
+.rrg-cell.axis-label{font-size:12px}
+.rrg-cell.axis-y{font-size:12px}
+.rrg-cell-score{font-size:15px}
+.rrg-cell-badge{font-size:13px}
+.rrg-legend-item{font-size:13px}
+.rrg-table th{font-size:14px}
+.rrg-table td{font-size:15px}
+.rrg-badge{font-size:13px}
+.rrg-status{font-size:13px}
+.rrg-score-label{font-size:14px}
+.rrg-cat{font-size:13px}
+.rrg-view-btn{font-size:14px}
+.rrg-proj-chevron{font-size:15.5px}
+.rrg-proj-title{font-size:15.5px}
+.rrg-proj-sub{font-size:13px}
+.rrg-proj-stat-lbl{font-size:12px}
+.rrg-factor-name{font-size:15px}
+.rrg-factor-control{font-size:13px}
+.rrg-proj-addbtn{font-size:14px}
+.rrg-slider-val{font-size:13px}
+.ar-card-label{font-size:13px}
+.ar-card-value small{font-size:13px}
+.ar-section-title{font-size:15px}
+.ar-note{font-size:14px}
+.ar-badge{font-size:13px}
+.ar-muted{font-size:13.5px}
+.ar-q-head{font-size:15px}
+.ar-q-row{font-size:14.5px}
+.ar-q-label{font-size:13px}
+.gantt-table th.gl-qhead{font-size:12px}
+.gl-label{font-size:12.5px}
+.gl-none{font-size:13px}
+.gl-late{font-size:12px}
+.gl-pct-num{font-size:14px}
+.gl-pct-sub{font-size:12px}
+#ganttTableModal{font-size:14px}
+.gf-th{font-size:14px}
+.gf-qh{font-size:13px}
+.gf-mh{font-size:12.5px}
+.gf-mh small{font-size:12px}
+.gf-no{font-size:14px}
+.gf-input{font-size:14px}
+.gf-bar span{font-size:12.5px}
+.gf-empty{font-size:14.5px}
+.gd-table{font-size:14px}
+.gd-none{font-size:13px}
+body{font-size:15.5px}
+.sidebar-logo .org{font-size:13px}
+.sidebar-logo .title{font-size:16px}
+.sidebar-logo .badge-year,
+.sidebar-logo .badge-year.badge-year-2570,
+.sidebar-logo .badge-year.badge-year-2569{font-size:13.5px}
+.nav-section{font-size:13.5px}
+.nav-item{font-size:15.5px}
+.sidebar-footer{font-size:13.5px}
+.topbar-sub, #topbar-sub{font-size:14px !important}
+.quarter-select,
+.topbar .quarter-select{font-size:14.5px !important}
+.year-card .yc-label, .year-card.y2569 .yc-label, .year-card.y2570 .yc-label{font-size:13px}
+.year-banner, .year-banner.banner-2570, .year-banner.banner-2569{font-size:15px}
+.metric-label,
+.metric-card.c-blue-deep .metric-label, .metric-card.c-amber-deep .metric-label,
+.metric-card.c-green-deep .metric-label, .metric-card.c-red-deep .metric-label{font-size:14.5px}
+.metric-sub,
+.metric-card.c-blue-deep .metric-sub, .metric-card.c-amber-deep .metric-sub,
+.metric-card.c-green-deep .metric-sub, .metric-card.c-red-deep .metric-sub{font-size:14px}
+.pipeline-label{font-size:15px}
+.btn-sm{font-size:14.5px}
+th{font-size:14px}
+.form-label, .auth-label{font-size:14.5px}
+.form-section, .form-section-header, .detail-section-title, .risk-preview-section-title{font-size:15.5px}
+.toast{font-size:15px}
+.rrg-metric-label{font-size:14.5px}
+.gantt-table th{font-size:13.5px}
+.prm-hero-title p{font-size:15.5px}
+.prm-sync-btn{font-size:14px}
+.prm-flow b{font-size:14.5px}
+.prm-flow strong{font-size:15px}
+.prm-flow span{font-size:13.5px}
+.prm-kpi b small{font-size:15px}
+.prm-kpi em{font-size:14.5px}
+.prm-count{font-size:14px}
+.prm-search input{font-size:15px}
+.prm-rows-head{font-size:14px}
+.prm-row-idx{font-size:14.5px}
+.prm-row-name{font-size:15.5px}
+.prm-row-meta{font-size:14px}
+.prm-row-meta .badge{font-size:13px}
+.prm-steps b{font-size:14px}
+.prm-ring span{font-size:13px}
+.prm-list-empty{font-size:15.5px}
+.prm-empty p{font-size:15.5px}
+.prm-ws-label{font-size:13.5px}
+.prm-ws-meta{font-size:14.5px}
+.prm-stepper .risk-tab b{font-size:14.5px}
+.prm-stepper .risk-tab strong{font-size:15px}
+.prm-stepper .risk-tab em{font-size:13px}
+.prm-stepper .risk-tab .st{font-size:12.5px}
+.prm-savebar-hint{font-size:14.5px}
+.ov-muted{font-size:14.5px}
+.ov-link{font-size:14.5px}
+.ov-hero-eyebrow{font-size:15px}
+.ov-hero p{font-size:16px}
+.ov-hero-btns button{font-size:15.5px}
+.ov-kpi em{font-size:15.5px}
+.ov-kpi span:not(.ic){font-size:14px}
+.ov-ring-c span{font-size:14px}
+.ov-ring-leg{font-size:14px}
+.ov-ring-stats span{font-size:14.5px}
+.ov-quick button{font-size:14.5px}
+.ov-st-top{font-size:15.5px}
+.ov-st-top span:last-child{font-size:14.5px}
+.ov-feed .t{font-size:15px}
+.ov-feed .n{font-size:15.5px}
+.ov-feed time{font-size:13.5px}
+.ov-feed .pill{font-size:13px}
+.ov-empty p{font-size:15px}
+.ov-check li{font-size:15.5px}
+.ov-check .c{font-size:14px}
+.ov-com .top{font-size:15.5px}
+.ov-com small{font-size:13.5px}
+.ov-divider{font-size:15px}
+.ov-search input{font-size:15.5px}
+.ov-search kbd{font-size:13px}
+.ov-search li{font-size:15.5px}
+.ov-search li em{font-size:13px}
+.ov-search li.grp{font-size:13px}
+.user-pill .up-txt small{font-size:13px}
+@media (max-width: 480px){
+.ov-kpi b small{font-size:15px}
+}
+.al-hero p{font-size:15.5px}
+.al-sync{font-size:14px}
+.al-kpi em{font-size:14.5px}
+.al-search input{font-size:15.5px}
+.al-tools select{font-size:15px}
+.al-chip{font-size:15px}
+.al-chip span{font-size:13.5px}
+.al-count{font-size:14.5px}
+.al-link{font-size:14.5px}
+.al-day{font-size:15px}
+.al-av{font-size:15px}
+.al-what{font-size:15.5px}
+.al-sub{font-size:14px}
+.al-fchip{font-size:14px}
+.al-note{font-size:14px}
+.al-toggle{font-size:14.5px}
+.al-f-label{font-size:14px}
+.al-f-inline{font-size:15.5px}
+.al-f-note{font-size:15px}
+.al-f-text{font-size:15.5px}
+.al-f-two em{font-size:13.5px}
+.al-old-box, .al-new-box{font-size:15px}
+.al-more{font-size:15.5px}
+.al-none p{font-size:15px}
+.al-box h4{font-size:16px}
+.al-muted{font-size:14.5px}
+.al-rank button{font-size:15px}
+.al-danger p{font-size:14.5px}
+.pp-muted{font-size:13.5px}
+.pp-field-hint{font-size:13px}
+.pp-disb-head b{font-size:15px}
+.pp-disb-head span{font-size:13.5px}
+.pp-disb-cell span{font-size:14px}
+.pp-disb-sum{font-size:14px}
+.pp-tgt input{font-size:14px}
+.pp-review-banner{font-size:14.5px}
+.pp-rb-due{font-size:13.5px}
+.pp-plan-tgt{font-size:14px}
+.pp-pct{font-size:13.5px}
+.pp-chip{font-size:13px}
+.pp-box-h{font-size:14.5px}
+.pp-box-f{font-size:13.5px}
+.pp-chart .pp-ax{font-size:13px}
+.pp-legend{font-size:13.5px}
+.pp-kpi-name{font-size:14px}
+.pp-kpi-meta{font-size:13px}
+.pp-qs{font-size:14px}
+.pp-empty{font-size:14px}
+.pp-tabs button{font-size:15px}
+.pp-qsel button{font-size:14.5px}
+.pp-qsel button small{font-size:12.5px}
+.pp-due{font-size:14.5px}
+.pp-stat span{font-size:14px}
+.pp-stat b small{font-size:15px}
+.pp-stat em{font-size:13.5px}
+.pp-card-head{font-size:15px}
+.pp-fchip{font-size:14px}
+.pp-table{font-size:14.5px}
+.pp-table th{font-size:13.5px}
+.pp-sub{font-size:13px}
+.pp-note{font-size:13.5px}
+.pp-warnline{font-size:13.5px}
+.pp-dlg h3 small{font-size:14px}
+.pp-dlg textarea{font-size:15px}
+.pp-dlg h3 small{font-size:14.5px !important}
+.dsel-trigger{font-size:15.5px}
+.dsel-tg{font-size:13px}
+.dsel-search input{font-size:15.5px}
+.dsel-count{font-size:13px}
+.dsel-group{font-size:14px}
+.dsel-gfull{font-size:13.5px}
+.dsel-gcount{font-size:12.5px}
+.dsel-name{font-size:15.5px}
+.dsel-meta{font-size:13px}
+.dsel-chip{font-size:12.5px}
+.dsel-empty{font-size:15px}
+.dsel-foot{font-size:13px}
+.dsel-foot kbd{font-size:12px}
+.ar-td-target{font-size:14px}
+.ar-td-target b{font-size:15px}
+.ar-kpi-pct{font-size:12.5px}
+.ar-kpi-latest{font-size:14px}
+.ar-kpi-latest b{font-size:15px}
+.ar-kpi-foot{font-size:13px}
+.ar-kchip{font-size:12.5px}
+.cal-add{font-size:14px}
+.cal-title{font-size:15.5px}
+.cal-title small{font-size:12.5px}
+.cal-today{font-size:14px}
+.cal-w{font-size:13px}
+.cal-d .n{font-size:14.5px}
+.cal-legend{font-size:13px}
+.cal-day-h{font-size:14.5px}
+.cal-pill{font-size:12.5px}
+.cal-it{font-size:14px}
+.cal-it small{font-size:13px}
+.cal-it .cat{font-size:12px}
+.cal-none{font-size:14px}
+.cal-up-h{font-size:13.5px}
+.cal-up-i .dd b{font-size:15.5px}
+.cal-up-i .dd small{font-size:12px}
+.cal-up-i .tt b{font-size:14px}
+.cal-up-i .tt small{font-size:12.5px}
+.cal-warn{font-size:13px}
+.cal-f label{font-size:14.5px}
+.cal-f input,.cal-f select,.cal-f textarea{font-size:15px}
+.cal-cat span{font-size:14px}
+.cal-err{font-size:14px}
+.cal-chip{font-size:13px}
+.cal-v li{font-size:15px}
+.cal-v-note{font-size:15px}
+.cal-v-by{font-size:13px}
+.cal-bell b{font-size:12px}
+.cal-dl-h{font-size:14.5px}
+.cal-rm-hero p{font-size:14.5px}
+.cal-rm-cd{font-size:13px}
+.cal-rm-date{font-size:13.5px}
+.cal-rm-t{font-size:15.5px}
+.cal-rm-dv{font-size:14px}
+.cal-rm-prog{font-size:13.5px}
+.cal-rm-note{font-size:14px}
+.cal-rm-foot{font-size:14px}
+.rp-tabs button{font-size:15px}
+.rp-tabs button b{font-size:13px}
+.rp-gt span{font-size:15px}
+.rp-gs span{font-size:13.5px}
+.rp-name{font-size:16px}
+.rp-due, .rp-done{font-size:12.5px}
+.rp-meta{font-size:13.5px}
+.rp-nums small{font-size:12.5px}
+.rp-nums b{font-size:15.5px}
+.rp-bar-l{font-size:12.5px}
+.rp-q b{font-size:13.5px}
+.rp-q span{font-size:13px}
+.rp-q i{font-size:12px}
+.rp-empty{font-size:15.5px}
+.dtn button{font-size:14px}
+#detailBody .detail-section-title{font-size:16px !important}
+#detailBody .detail-text{font-size:15.5px}
+.pp-nochart b{font-size:15.5px}
+.pp-nochart span{font-size:14px}
+.brand-sub{font-size:14.5px}
+.auth-tag{font-size:15px}
+.auth-feat b{font-size:15.5px}
+.auth-feat span{font-size:14.5px}
+.auth-stats span{font-size:14.5px}
+.auth-card-top .mini{font-size:15.5px}
+.auth-card-top .year{font-size:14px}
+.auth-logo-sub{font-size:15.5px}
+.auth-tab, .auth-tab.active{font-size:16px}
+.auth-label{font-size:15px}
+.auth-forgot-link{font-size:15px}
+.auth-divider{font-size:14px}
+.auth-guest-btn{font-size:15.5px}
+.auth-copy{font-size:14px}
+.dt-tag{font-size:13.5px}
+.dt-stat span{font-size:13.5px}
+.dt-stat small{font-size:13px}
+.dt-bar-legend{font-size:13.5px}
+.dt-chip{font-size:14px}
+.dt-muted{font-size:14px}
+#detailBody .detail-section-title{font-size:16px}
+#detailBody .detail-item-label{font-size:13.5px}
+#detailBody .detail-item-value{font-size:15.5px}
+#detailBody .detail-text{font-size:15.5px}
+#detailBody table{font-size:14.5px !important}
+/* style="font-size:..px" ที่สร้างจาก JavaScript */
+[style*="font-size:9px;"],[style$="font-size:9px"]{font-size:12px!important}
+[style*="font-size: 9px;"],[style$="font-size: 9px"]{font-size:12px!important}
+[style*="font-size:9.5px;"],[style$="font-size:9.5px"]{font-size:12px!important}
+[style*="font-size: 9.5px;"],[style$="font-size: 9.5px"]{font-size:12px!important}
+[style*="font-size:10px;"],[style$="font-size:10px"]{font-size:12px!important}
+[style*="font-size: 10px;"],[style$="font-size: 10px"]{font-size:12px!important}
+[style*="font-size:10.5px;"],[style$="font-size:10.5px"]{font-size:12.5px!important}
+[style*="font-size: 10.5px;"],[style$="font-size: 10.5px"]{font-size:12.5px!important}
+[style*="font-size:11px;"],[style$="font-size:11px"]{font-size:13px!important}
+[style*="font-size: 11px;"],[style$="font-size: 11px"]{font-size:13px!important}
+[style*="font-size:11.5px;"],[style$="font-size:11.5px"]{font-size:13.5px!important}
+[style*="font-size: 11.5px;"],[style$="font-size: 11.5px"]{font-size:13.5px!important}
+[style*="font-size:12px;"],[style$="font-size:12px"]{font-size:14px!important}
+[style*="font-size: 12px;"],[style$="font-size: 12px"]{font-size:14px!important}
+[style*="font-size:12.5px;"],[style$="font-size:12.5px"]{font-size:14.5px!important}
+[style*="font-size: 12.5px;"],[style$="font-size: 12.5px"]{font-size:14.5px!important}
+[style*="font-size:13px;"],[style$="font-size:13px"]{font-size:15px!important}
+[style*="font-size: 13px;"],[style$="font-size: 13px"]{font-size:15px!important}
+[style*="font-size:13.5px;"],[style$="font-size:13.5px"]{font-size:15.5px!important}
+[style*="font-size: 13.5px;"],[style$="font-size: 13.5px"]{font-size:15.5px!important}
+[style*="font-size:14px;"],[style$="font-size:14px"]{font-size:15.5px!important}
+[style*="font-size: 14px;"],[style$="font-size: 14px"]{font-size:15.5px!important}
+/* ปรับละเอียด: พื้นที่แคบ (เมนูซ้าย ตารางข้อมูลกว้าง) ใช้ขนาดกลาง ไม่ให้ขึ้นบรรทัดใหม่/ล้นจอ */
+.nav-item{font-size:14px!important}
+.topbar-sub,#topbar-sub{font-size:13.5px!important}
+.table-wrap td,.report-groups-table td{font-size:13.5px!important}
+.table-wrap td,.table-wrap th{padding-left:7px!important;padding-right:7px!important}
+.table-wrap th,.report-groups-table th{font-size:12.5px!important}
+.table-wrap td [style*="font-size"]{font-size:12.5px!important}
+.cal-d .n{font-size:13.5px!important}
+.gantt-table th{font-size:12.5px!important}
