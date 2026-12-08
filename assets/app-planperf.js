@@ -415,8 +415,8 @@
       <div class="pp-detail-grid">
         <div class="pp-box">
           <div class="pp-box-h">การใช้จ่ายงบประมาณ (สะสม)</div>
-          ${disbChart(d, 140, Math.max(lq, currentQ()))}${legendHtml(d.hasPlan)}
-          <div class="pp-box-f">${lq ? `ถึงไตรมาส ${lq}: ใช้จ่ายจริงสะสม <b>${baht(d.actCum[lq - 1])}</b> บาท · <b>${pctTxt((Number(p.budget) || 0) ? d.actCum[lq - 1] / Number(p.budget) * 100 : null)}</b> ของงบประมาณ ${baht(p.budget)} บาท` : 'ยังไม่มีรายงานผล'}</div>
+          ${lq ? disbChart(d, 140, Math.max(lq, currentQ())) + legendHtml(d.hasPlan) : `<div class="pp-nochart"><div class="pp-nochart-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><b>ยังไม่มีการใช้จ่าย</b><span>กราฟจะแสดงเมื่อรายงานผลไตรมาสแรก</span><button type="button" class="btn btn-sm btn-primary" onclick="closeDetail();goToReportForm(${p.id},'${currentQ()}')">รายงานผลไตรมาส ${currentQ()}</button></div>`}
+          ${lq ? `<div class="pp-box-f">${`ถึงไตรมาส ${lq}: ใช้จ่ายจริงสะสม <b>${baht(d.actCum[lq - 1])}</b> บาท · <b>${pctTxt((Number(p.budget) || 0) ? d.actCum[lq - 1] / Number(p.budget) * 100 : null)}</b> ของงบประมาณ ${baht(p.budget)} บาท`}</div>` : ''}
         </div>
         <div class="pp-box">
           <div class="pp-box-h">ตัวชี้วัด (KPI) <span class="pp-muted">ความคืบหน้าโครงการ <b>${prog}%</b></span></div>

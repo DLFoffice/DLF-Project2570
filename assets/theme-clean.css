@@ -1,0 +1,164 @@
+/* ══════════════════════════════════════════════════════════════════
+   THEME LAYER · "Clean SaaS"  (โหลดต่อจาก theme-pastel*.css แทน theme-glass.css)
+   แนวเดียวกับ web app งานประจำวัน (Linear / Notion / Vercel):
+   พื้นขาวเรียบ · เส้นขอบบางแทนเงา · ตัวเลขใหญ่อ่านง่าย · สีประจำปีใช้เฉพาะจุดสำคัญ
+   (ปุ่มหลัก เมนูที่เลือก กราฟ) · ไม่มีพื้นไล่สี ไม่มีเอฟเฟกต์ — ข้อมูลเด่นที่สุด
+   ใช้ตัวแปรสีของแต่ละปี จึงใช้ไฟล์เดียวกันทั้ง 2570 และ 2571
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #F7F7F9;
+  --surface: #FFFFFF;
+  --surface2: #F7F7F9;
+  --border: #E8E8EE;
+  --border2: #DCDCE4;
+  --text: #18181F;
+  --text2: #4B4B5C;
+  --text3: #8A8A9A;
+  --radius: 10px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 2px rgba(16,16,32,.04);
+  --shadow-hover: 0 4px 14px -6px rgba(16,16,32,.12);
+  --shadow-lg: 0 24px 60px -20px rgba(16,16,32,.25);
+  --font-display: 'Anuphan', 'Noto Sans Thai', sans-serif;
+}
+
+/* ── พื้นเรียบ ไม่มีไล่สี ── */
+body {
+  background: var(--bg) !important;
+  background-image: none !important;
+  -webkit-font-smoothing: antialiased;
+}
+.layout, .main { background: transparent !important; }
+
+/* ── การ์ด: ขาว + เส้นบาง + เงาแทบไม่มี ── */
+.card, .metric-card, .ov-card, .ov-kpi, .pp-stat, .pp-card, .rrg-metric, .gs-box, .risk-panel {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow) !important;
+  transition: border-color .15s, box-shadow .15s !important;
+}
+.metric-card:hover, .ov-kpi:hover, .ov-card:hover, .pp-stat:hover, .rrg-metric:hover, .gs-box:hover {
+  transform: none !important;
+  border-color: var(--border2) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+.card-header, .ov-card-head, .pp-card-head {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.card-title, .ov-card-head h3 { font-weight: 600 !important; letter-spacing: -.005em; }
+
+/* ── ตัวเลขสำคัญ: ใหญ่ ชัด เรียงตรง ── */
+.metric-value, .ov-kpi b, .pp-stat b, .rrg-metric-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+.metric-icon, .ov-kpi .ic { border-radius: 10px !important; }
+
+/* ── เมนูซ้าย: ขาว เส้นขอบขวา รายการที่เลือกเป็นแถบสีอ่อน ── */
+.sidebar {
+  background: var(--surface) !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.sidebar-logo, .sidebar-footer { background: transparent !important; }
+.sidebar-logo svg, .sidebar-logo .wave, .sidebar-logo .curve { display: none; }
+.nav-item {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  color: var(--text2) !important;
+  transition: background .12s, color .12s !important;
+}
+.nav-item:hover { background: var(--surface2) !important; color: var(--text) !important; transform: none !important; }
+.nav-item.active {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+.nav-item.active::after, .nav-item .dot { display: none !important; }
+
+/* ── แถบบน: ขาว เส้นล่าง ค้างด้านบน ── */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,.92) !important;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+/* ── Dashboard hero: จากแบนเนอร์เข้ม → หัวหน้าเรียบ ── */
+.ov-hero {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow) !important;
+  padding-top: 22px !important; padding-bottom: 22px !important;
+  min-height: 0 !important;
+}
+.ov-hero::before, .ov-hero::after { display: none !important; }
+.ov-hero-eyebrow { color: var(--accent) !important; }
+.ov-hero h2 { color: var(--text) !important; font-size: clamp(22px, 2vw, 28px) !important; letter-spacing: -.01em; }
+.ov-hero p { color: var(--text2) !important; }
+.ov-hero-btns button {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border2) !important;
+}
+.ov-hero-btns button:first-child { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+.ov-hero-btns button:hover { border-color: var(--accent) !important; }
+.ov-art { display: none !important; } /* ภาพประกอบตกแต่ง: แนวนี้เน้นข้อมูล จึงซ่อนไว้ */
+
+/* ── ปุ่ม: แบน ชัด ── */
+.btn { border-radius: 8px !important; box-shadow: none !important; transition: background .12s, border-color .12s !important; }
+.btn:not(.btn-primary):not(.btn-danger) {
+  background: var(--surface) !important;
+  border: 1px solid var(--border2) !important;
+  color: var(--text) !important;
+}
+.btn:not(.btn-primary):not(.btn-danger):hover { background: var(--surface2) !important; }
+.btn-primary { background: var(--accent) !important; border: 1px solid var(--accent) !important; color: #fff !important; }
+.btn-primary:hover { filter: brightness(1.06); }
+
+/* ── ช่องกรอก ── */
+.form-input, .form-select, .form-textarea, .select-filter, .search-input {
+  background: var(--surface) !important;
+  border: 1px solid var(--border2) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus, .select-filter:focus, .search-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-light) !important;
+}
+
+/* ── ตาราง: หัวเทาอ่อน แถวคั่นเส้นบาง ── */
+.card table thead th, .pp-table th {
+  background: var(--surface2) !important;
+  color: var(--text3) !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.card table tbody tr:hover td { background: #FAFAFC !important; }
+
+/* ── Modal / popup ── */
+.modal-overlay, .cal-ov, .pp-dlg-ov { background: rgba(16,16,32,.35) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.modal, .cal-m, .pp-dlg {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.modal-header, .modal-footer { background: var(--surface) !important; }
+
+/* ── แถบ/ชิป ── */
+.pp-meter, .ov-bar, .pp-kpi-bar { background: #EFEFF3 !important; box-shadow: none !important; }
+
+@media (max-width: 768px) {
+  .topbar { position: relative; }
+}
+@media print {
+  .topbar { position: static; }
+}
