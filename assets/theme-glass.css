@@ -128,7 +128,7 @@ body::before {
 
 /* ── ปุ่ม ── */
 .btn { border-radius: 12px !important; transition: transform .2s var(--ease-out), box-shadow .2s, background .2s !important; }
-.btn:not(.btn-primary):not(.btn-danger) {
+.btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-pdf):not([style*="background"]) {
   background: var(--glass-strong) !important;
   border: 1px solid var(--glass-line) !important;
   box-shadow: 0 1px 0 #fff inset, 0 0 0 1px var(--glass-edge), 0 4px 10px -6px rgba(60,50,130,.25) !important;
@@ -209,3 +209,6 @@ body::before {
   body::before { display: none !important; }
   .sidebar, .topbar, .card, .metric-card, .ov-card { background: #fff !important; backdrop-filter: none !important; box-shadow: none !important; }
 }
+
+/* ปุ่มที่กำหนดสีพื้นไว้ในตัวเอง (เช่น "+ เพิ่มกิจกรรม" สีประจำปี) — คงสีเดิม ไม่ถูกทำเป็นปุ่มขาว */
+.btn[style*="background"] { border:0 !important; box-shadow: 0 6px 14px -8px var(--accent) !important; }
