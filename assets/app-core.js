@@ -1272,7 +1272,7 @@ function openAdd(){
    'fActivities','fBudgetDetail','fEvalMethod','fEvaluator','fRisk','fExpectedBenefit',
    'fSubStrategy','fDocFiles'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   _setStrategyCheckbox('1');
-  document.getElementById('fBudget').value='0';
+  document.getElementById('fBudget').value='0'; document.getElementById('fBudget').dataset.orig='';
   setComCheckboxes([]);
   // init tables
   loadGanttFromData([]); loadBudgetFromData([]); loadEvalFromData([],[],[]); loadPeopleFromData({}); renderDocFileList();
@@ -1298,7 +1298,7 @@ function openEdit(id){
   document.getElementById('fCoordinator')&&(document.getElementById('fCoordinator').value=p.coordinator||'');
   document.getElementById('fPosition')&&(document.getElementById('fPosition').value=p.position||'');
   document.getElementById('fDuration')&&(document.getElementById('fDuration').value=p.duration||'');
-  document.getElementById('fBudget').value=p.budget||0;
+  document.getElementById('fBudget').value=p.budget||0; document.getElementById('fBudget').dataset.orig=p.budget||0;
   document.getElementById('fExpectedBenefit')&&(document.getElementById('fExpectedBenefit').value=p.expectedBenefit||'');
   setComCheckboxes(p.committees||[]);
   // load tables
@@ -4126,9 +4126,26 @@ function calcBudgetTotals() {
   const sm=document.getElementById('budgetSumMat');  if(sm) sm.textContent=fmtFull(sM);
   const st=document.getElementById('budgetSumTotal');if(st) st.textContent=fmtFull(sC+sO+sM)+' บาท';
   syncBudgetHidden();
-  // auto-fill budget field
-  const bf=document.getElementById('fBudget');
-  if(bf && (!bf.value || bf.value==='0')) bf.value=sC+sO+sM||'';
+  _syncBudgetField(sC+sO+sM);
+}
+// งบประมาณรวม = "รวมทั้งสิ้น" ของตารางรายละเอียดงบประมาณเสมอ (เมื่อตารางมียอด)
+// เดิมเติมให้เฉพาะตอนช่องว่าง/เป็น 0 → พิมพ์ตัวเลขในตารางหลักแรกแล้วยอดค้าง ทำให้งบรวมไม่ตรงกับตาราง
+function _syncBudgetField(total){
+  const bf=document.getElementById('fBudget'); if(!bf) return;
+  let hint=document.getElementById('fBudgetAutoHint');
+  if(!hint){ hint=document.createElement('div'); hint.id='fBudgetAutoHint'; hint.className='budget-auto-hint'; bf.insertAdjacentElement('afterend',hint); }
+  if(total>0){
+    const prev=parseFloat(bf.dataset.orig);
+    bf.value=total; bf.readOnly=true; bf.classList.add('is-auto');
+    const diff = isFinite(prev) && prev>0 && Math.abs(prev-total)>=1;
+    hint.className='budget-auto-hint'+(diff?' warn':'');
+    hint.innerHTML='🔗 คำนวณอัตโนมัติจาก "รวมทั้งสิ้น" ในตารางด้านล่าง'
+      + (diff ? '<br><b>ยอดเดิม '+fmtFull(prev)+' บาท ไม่ตรงกับตาราง — เมื่อบันทึกจะใช้ '+fmtFull(total)+' บาท</b>' : '');
+  } else {
+    bf.readOnly=false; bf.classList.remove('is-auto');
+    hint.className='budget-auto-hint';
+    hint.textContent='กรอกในตารางด้านล่าง ระบบจะรวมยอดให้อัตโนมัติ (หรือกรอกยอดรวมเองถ้าไม่แยกรายการ)';
+  }
 }
 function syncBudgetTotal() {
   // manual override — don't auto-fill from table
