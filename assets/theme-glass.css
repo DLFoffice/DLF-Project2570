@@ -1,0 +1,211 @@
+/* ══════════════════════════════════════════════════════════════════
+   THEME LAYER · "Soft Glass"  (โหลดต่อจาก theme-pastel*.css)
+   พื้นไล่สีพาสเทลแบบ mesh ที่เคลื่อนช้า ๆ · การ์ด/แถบเมนู/แถบบนเป็นกระจกฝ้า
+   (โปร่งแสง + เบลอพื้นหลัง + ขอบสว่าง) · มุมโค้งมากขึ้น · เงานุ่ม
+   ใช้ตัวแปรสีของแต่ละปี (--accent ฯลฯ) จึงใช้ไฟล์เดียวกันทั้ง 2570 และ 2571
+   เพื่อให้อ่านง่าย: พื้นการ์ดทึบ ~78% ตาราง/ฟอร์ม/PDF ยังเป็นพื้นขาว
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* สีหยด mesh (ปี 2570 ลาเวนเดอร์–ฟ้า–พีช) */
+  --g-a: rgba(146,124,250,.62);
+  --g-b: rgba(110,175,255,.50);
+  --g-c: rgba(255,160,205,.48);
+  --g-d: rgba(180,160,255,.50);
+
+  --glass: rgba(255,255,255,.64);
+  --glass-strong: rgba(255,255,255,.86);
+  --glass-soft: rgba(255,255,255,.55);
+  --glass-line: rgba(255,255,255,.75);
+  --glass-edge: rgba(120,110,190,.14);
+  --glass-blur: saturate(170%) blur(18px);
+  --glass-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 30px -12px rgba(60,50,130,.20), 0 2px 6px -2px rgba(60,50,130,.06);
+  --glass-shadow-hover: 0 1px 0 rgba(255,255,255,.95) inset, 0 22px 44px -18px rgba(60,50,130,.32), 0 4px 10px -4px rgba(60,50,130,.08);
+
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: var(--glass-shadow);
+  --shadow-hover: var(--glass-shadow-hover);
+}
+/* ปี 2571 (ธีมเขียวมินต์): หยด mesh โทนมินต์–ฟ้า–เหลืองอ่อน */
+body.year-2571 {
+  --g-a: rgba(72,214,160,.52);
+  --g-b: rgba(96,190,250,.45);
+  --g-c: rgba(250,214,100,.42);
+  --g-d: rgba(130,230,190,.48);
+  --glass-edge: rgba(46,138,99,.14);
+  --glass-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 30px -12px rgba(30,110,80,.20), 0 2px 6px -2px rgba(30,110,80,.06);
+  --glass-shadow-hover: 0 1px 0 rgba(255,255,255,.95) inset, 0 22px 44px -18px rgba(30,110,80,.30), 0 4px 10px -4px rgba(30,110,80,.08);
+}
+
+/* ── พื้นหลัง mesh ── */
+body {
+  background: var(--bg) !important;
+  background-image: none !important;
+}
+body::before {
+  content: '';
+  position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42vmax 42vmax at 28% 24%, var(--g-a), transparent 64%),
+    radial-gradient(38vmax 38vmax at 78% 18%, var(--g-b), transparent 62%),
+    radial-gradient(44vmax 44vmax at 74% 80%, var(--g-c), transparent 64%),
+    radial-gradient(36vmax 36vmax at 26% 84%, var(--g-d), transparent 62%);
+  animation: glassDrift 38s ease-in-out infinite alternate;
+}
+@keyframes glassDrift {
+  0%   { transform: translate3d(0,0,0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(2vmax,-1.5vmax,0) rotate(6deg) scale(1.04); }
+  100% { transform: translate3d(-2vmax,1.5vmax,0) rotate(-4deg) scale(1.02); }
+}
+.layout, .main { background: transparent !important; }
+
+/* ── วัสดุกระจก (ใช้ร่วมกัน) ── */
+.sidebar,
+.topbar,
+.card,
+.metric-card,
+.ov-card, .ov-kpi,
+.pp-stat, .pp-card, .pp-tabs,
+.rrg-metric,
+.gs-box,
+.risk-panel,
+.dsel-trigger {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+.card, .metric-card, .ov-card, .ov-kpi, .pp-stat, .pp-card, .rrg-metric, .gs-box, .risk-panel {
+  border-radius: var(--radius-lg) !important;
+  outline: 1px solid var(--glass-edge);
+  outline-offset: -1px;
+}
+.card, .metric-card, .ov-card, .ov-kpi, .pp-stat, .rrg-metric, .gs-box {
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out), background .25s;
+}
+.metric-card:hover, .ov-kpi:hover, .ov-card:hover, .pp-stat:hover, .rrg-metric:hover, .gs-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-hover) !important;
+  background: var(--glass-strong) !important;
+}
+/* หัวการ์ด: เส้นคั่นจาง ๆ แทนพื้นทึบ */
+.card-header, .ov-card-head, .pp-card-head {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255,255,255,.65) !important;
+  box-shadow: 0 1px 0 var(--glass-edge);
+}
+
+/* ── แถบเมนูซ้าย ── */
+.sidebar {
+  background: rgba(255,255,255,.62) !important;
+  border-width: 0 1px 0 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 1px 0 0 var(--glass-edge), 12px 0 40px -28px rgba(60,50,130,.35) !important;
+}
+.sidebar-logo, .sidebar-footer { background: transparent !important; }
+.nav-item {
+  border-radius: 12px !important;
+  transition: background .2s, color .2s, transform .2s var(--ease-out) !important;
+}
+.nav-item:hover { background: rgba(255,255,255,.7) !important; transform: translateX(2px); }
+.nav-item.active {
+  background: var(--glass-strong) !important;
+  color: var(--accent) !important;
+  box-shadow: 0 1px 0 #fff inset, 0 6px 16px -8px var(--accent) !important;
+  outline: 1px solid var(--glass-edge);
+}
+
+/* ── แถบบน: ติดด้านบนแบบกระจก ── */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  border-width: 0 0 1px 0 !important;
+  border-radius: 0 !important;
+  background: rgba(255,255,255,.58) !important;
+  box-shadow: 0 1px 0 var(--glass-edge), 0 10px 30px -24px rgba(60,50,130,.4) !important;
+}
+
+/* ── ปุ่ม ── */
+.btn { border-radius: 12px !important; transition: transform .2s var(--ease-out), box-shadow .2s, background .2s !important; }
+.btn:not(.btn-primary):not(.btn-danger) {
+  background: var(--glass-strong) !important;
+  border: 1px solid var(--glass-line) !important;
+  box-shadow: 0 1px 0 #fff inset, 0 0 0 1px var(--glass-edge), 0 4px 10px -6px rgba(60,50,130,.25) !important;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2, var(--accent))) !important;
+  border: 0 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 8px 18px -8px var(--accent) !important;
+}
+.btn:hover:not([disabled]) { transform: translateY(-1px); }
+.btn:active:not([disabled]) { transform: translateY(0) scale(.98); }
+
+/* ── ช่องกรอก: ขาวเกือบทึบเพื่ออ่านง่าย ── */
+.form-input, .form-select, .form-textarea, .select-filter, .search-input {
+  background: rgba(255,255,255,.9) !important;
+  border-radius: 12px !important;
+  border-color: rgba(120,110,190,.18) !important;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus, .select-filter:focus, .search-input:focus {
+  background: #fff !important;
+  box-shadow: 0 0 0 4px var(--accent-light) !important;
+  border-color: var(--accent) !important;
+}
+
+/* ── ตาราง: พื้นขาวทึบ อ่านตัวเลขง่าย ── */
+.card table, .pp-table, .data-table {
+  background: rgba(255,255,255,.82);
+}
+.card table thead th, .pp-table th {
+  background: rgba(255,255,255,.6) !important;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+
+/* ── Modal / popup: กระจกเข้มขึ้น ── */
+.modal-overlay, .cal-ov, .pp-dlg-ov {
+  background: rgba(30,24,70,.28) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+.modal, .cal-m, .pp-dlg {
+  background: rgba(255,255,255,.9) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 1px 0 #fff inset, 0 40px 80px -30px rgba(40,30,100,.45) !important;
+}
+.modal-header, .modal-footer { background: transparent !important; }
+
+/* ── Dashboard hero: ไล่สีเดิม + เงาฟุ้ง ── */
+.ov-hero {
+  border-radius: 26px !important;
+  box-shadow: 0 30px 60px -30px var(--accent), 0 1px 0 rgba(255,255,255,.25) inset !important;
+}
+
+/* ── แถบความคืบหน้า/ชิป: นุ่มขึ้น ── */
+.pp-chip, .dsel-chip, .ar-kchip, .cal-chip { backdrop-filter: blur(4px); }
+.pp-meter, .ov-bar, .pp-kpi-bar { background: rgba(255,255,255,.7) !important; box-shadow: 0 0 0 1px var(--glass-edge) inset; }
+
+/* ── เบราว์เซอร์ที่ไม่รองรับ backdrop-filter: ใช้พื้นขาวทึบแทน ── */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sidebar, .topbar, .card, .metric-card, .ov-card, .pp-stat, .pp-card, .rrg-metric, .gs-box, .risk-panel, .modal, .cal-m {
+    background: rgba(255,255,255,.96) !important;
+  }
+}
+/* จอเล็ก: เบลอเบาลงเพื่อให้เลื่อนลื่น */
+@media (max-width: 768px) {
+  :root { --glass-blur: saturate(150%) blur(10px); --glass: rgba(255,255,255,.82); }
+  body::before { animation: none; }
+  .topbar { position: relative; } /* จอมือถือ: แถบบนสูง ไม่ให้ค้างบังเนื้อหา */
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none !important; }
+  .metric-card:hover, .ov-kpi:hover, .ov-card:hover, .pp-stat:hover, .rrg-metric:hover, .gs-box:hover, .nav-item:hover, .btn:hover { transform: none !important; }
+}
+/* พิมพ์ / PDF: ไม่เอาเอฟเฟกต์กระจก */
+@media print {
+  body::before { display: none !important; }
+  .sidebar, .topbar, .card, .metric-card, .ov-card { background: #fff !important; backdrop-filter: none !important; box-shadow: none !important; }
+}
